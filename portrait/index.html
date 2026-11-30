@@ -109,6 +109,35 @@ body {
 }
 </style>
 <script>
+// 直式 Web 版沒有執行緒，Godot 走 Web Audio 取樣播放，Master 匯流排上的限幅器不會作用。
+// 這裡在瀏覽器輸出端補一個軟削波：|x| ≤ 0.7 完全不變（平常音量與村莊 BGM 響度不受影響），
+// 超過的尖峰平滑壓向 0.86，結算短句與戰鬥音效疊加時整體峰值不會超過 0.9。
+(() => {
+  const connect = AudioNode.prototype.connect;
+  const chains = new WeakMap();
+  const KNEE = 0.7, CEIL = 0.86, N = 8192;
+  const curve = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const x = i * 2 / (N - 1) - 1, m = Math.abs(x);
+    const y = m <= KNEE ? m : KNEE + (CEIL - KNEE) * Math.tanh((m - KNEE) / (CEIL - KNEE));
+    curve[i] = Math.sign(x) * y;
+  }
+  AudioNode.prototype.connect = function(target, ...ports) {
+    if (!(target instanceof AudioDestinationNode)) return connect.call(this, target, ...ports);
+    let shaper = chains.get(target);
+    if (!shaper) {
+      shaper = this.context.createWaveShaper();
+      shaper.curve = curve; shaper.oversample = 'none';
+      // Godot 的匯流排可能送出多聲道，先在削波前混成立體聲，否則輸出端再混音時會疊回超過上限。
+      shaper.channelCount = 2; shaper.channelCountMode = 'explicit'; shaper.channelInterpretation = 'speakers';
+      connect.call(shaper, target); chains.set(target, shaper);
+    }
+    connect.call(this, shaper, ...ports);
+    return target;
+  };
+})();
+</script>
+<script>
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('canvas');
   const resize = () => {
@@ -144,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":32515596,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":26050292,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
