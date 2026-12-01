@@ -1,6 +1,6 @@
 # 一轉成軍（直式手機試玩）
 
-Godot 網頁試玩，不含原始碼。來源：lunyin-src `3e45b9b`（分支 `qa/portrait-balance`）。
+Godot 網頁試玩，不含原始碼。來源：lunyin-src `37a40ad`（分支 `qa/portrait-balance`）。
 
 遊玩網址：https://lucas-oba.github.io/lunyin-play/portrait/
 
