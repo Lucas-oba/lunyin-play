@@ -146,3 +146,45 @@
 ## 沒有採用、但已下載備份的曲子
 
 這些同樣在來源頁確認為 CC0，只是這輪沒選進 9 首：Juhani Junkala 同包其他小鎮／戰鬥／邪惡主題、symphony《Mystical RPG Maker Town Theme》、Bobjt《Peaceful Ville (2023)》、emanresU《8-Bit Bluesy Battle Theme》、HydroGene《8-bit - Crisis!》、Centurion_of_war《Final Stand》、以及 MintoDog 的 Boss Battle Climax 版本。
+
+---
+
+## 村莊候選 v2（2026-12-01，哥回饋「村A 太童話、太慢」後補找）
+
+三首都**還沒換進遊戲**。授權皆已打開 OpenGameArt 來源頁確認，頁面授權欄為 CC0 並連到 https://creativecommons.org/publicdomain/zero/1.0/。BPM 以 librosa 拍點估計，再用檔案長度對小節數驗算。
+
+循環做法（`/workspace/bgm-candidates/v2/build_v2.py`）：用作者提供的循環版（Bazaar 用完整檔，長度正好 40 小節），結尾 50 毫秒與開頭做等功率交叉淡化並把那 50 毫秒從尾端移除，回繞時不會重播；固定增益到 −18.5 LUFS，真峰值 ≤ −1.5 dBTP。接點數據在 `v2/out/loop_report.json`（回繞樣本差都小於全曲 99.9 百分位的單樣本差，沒有爆音）。
+
+### 村D　Medieval: Rejoicing
+
+- 作者：RandomMind
+- 來源頁：https://opengameart.org/content/medieval-rejoicing
+- 授權：CC0 1.0（作者：Credits are appreciated but not required）
+- 原始檔：`v2/src/Loop_Rejoicing.wav`（循環版）
+- 成品：`v2/out/village-v2-a-rejoicing.ogg`／`.mp3`，41.75 秒，約 138 BPM，−18.5 LUFS，真峰值 −8.0 dBTP
+- 建議署名：Medieval: Rejoicing by RandomMind (CC0 1.0) — https://opengameart.org/content/medieval-rejoicing
+- 風格：中世紀慶典，鼓點明快。
+
+### 村E　Medieval: Minstrel Dance
+
+- 作者：RandomMind
+- 來源頁：https://opengameart.org/content/medieval-minstrel-dance
+- 授權：CC0 1.0
+- 原始檔：`v2/src/Loop_Minstrel_Dance_0.wav`（循環版）
+- 成品：`v2/out/village-v2-b-minstrel-dance.ogg`／`.mp3`，56.26 秒，約 128 BPM（三拍子），−18.5 LUFS，真峰值 −6.8 dBTP
+- 建議署名：Medieval: Minstrel Dance by RandomMind (CC0 1.0) — https://opengameart.org/content/medieval-minstrel-dance
+- 風格：吟遊詩人舞曲，旅途冒險感。
+
+### 村F　Town4 - Bazaar
+
+- 作者：Juhani Junkala（OpenGameArt 帳號 SubspaceAudio）
+- 來源頁：https://opengameart.org/content/jrpg-pack-2-towns（壓縮包 INFO.txt 亦寫 CC0）
+- 授權：CC0 1.0
+- 原始檔：`originals/unpacked/jrpg-towns/Town4 - Bazaar.ogg`
+- 成品：`v2/out/village-v2-c-bazaar.ogg`／`.mp3`，110.30 秒，87 BPM 的雙拍感（聽感約 174），−18.5 LUFS，真峰值 −6.2 dBTP
+- 建議署名：Town4 - Bazaar by Juhani Junkala (CC0 1.0) — https://opengameart.org/content/jrpg-pack-2-towns
+- 風格：異國市集，與現用戰鬥、魔王曲同作者。
+
+### 這輪看過但沒選
+
+Woli34《Medieval fair [Loop]》（130 BPM 但只有 15 秒）、Will Carpenter《Castle Town》（123 BPM，33 秒、預設音色）、Fupi《Loop Town》（86/172，中段有安靜段）、zesona《Shakkar》（70 BPM）、Guy G. Gamerson《Happy Town》（99 BPM）、cynicmusic《Town Theme RPG》（92 BPM、豎琴直笛偏童話）、Hitctrl《Fun Adventure》（CC-BY 3.0，99 BPM）、RandomMind《King's Feast》（108 BPM）。
