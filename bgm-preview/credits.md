@@ -188,3 +188,101 @@
 ### 這輪看過但沒選
 
 Woli34《Medieval fair [Loop]》（130 BPM 但只有 15 秒）、Will Carpenter《Castle Town》（123 BPM，33 秒、預設音色）、Fupi《Loop Town》（86/172，中段有安靜段）、zesona《Shakkar》（70 BPM）、Guy G. Gamerson《Happy Town》（99 BPM）、cynicmusic《Town Theme RPG》（92 BPM、豎琴直笛偏童話）、Hitctrl《Fun Adventure》（CC-BY 3.0，99 BPM）、RandomMind《King's Feast》（108 BPM）。
+
+---
+
+## 五章戰鬥曲候選（2026-12-01）
+
+十首都**還沒換進遊戲**，魔王曲維持 Evil3 - Apocalypse。授權皆已打開 OpenGameArt 來源頁確認授權欄。CC-BY 3.0 的曲子若選用，必須在遊戲音樂致謝頁署名（作者、曲名、來源、授權）。BPM 以 librosa 拍點估計。
+
+循環做法（`/workspace/bgm-candidates/battle5/build_b5.py`）：去除開頭靜音，在曲中找一點，使其後 3 秒的和聲／音色最接近曲首（再以樣本互相關微調到同相位），在那裡切斷，並把該點之後 60 毫秒等功率淡入開頭，回繞時銜接到曲首；找不到夠像的重複點（Witch's Lair、Battle in the Winter）則去掉尾端衰減、做 0.4 秒交叉淡化。Dream Raid 從 44 秒的主段開始循環（跳過前奏與結尾淡出）。固定增益到 −18.5 LUFS，真峰值 ≤ −1.5 dBTP。接點數據在 `battle5/out/loop_report.json`。
+
+### 第1章A　Battle Theme A
+
+- 作者：cynicmusic
+- 來源頁：https://opengameart.org/content/battle-theme-a
+- 授權：CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+- 成品：`battle5/out/ch1-a-battle-theme-a.ogg`／`.mp3`，65.55 秒，約 144 BPM，-18.6 LUFS，真峰值 -8.9 dBTP
+- 建議署名：Battle Theme A by cynicmusic (CC0 1.0) — https://opengameart.org/content/battle-theme-a
+- 風格：弦樂與銅管的史詩戰鬥曲，鼓點推進，像在城門前列陣迎敵。
+
+### 第1章B　Determined Pursuit (Epic Orchestra Loop)
+
+- 作者：Emma_MA
+- 來源頁：https://opengameart.org/content/determined-pursuit-epic-orchestra-loop
+- 授權：CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+- 成品：`battle5/out/ch1-b-determined-pursuit.ogg`／`.mp3`，54.00 秒，約 162 BPM，-18.6 LUFS，真峰值 -6.7 dBTP
+- 建議署名：Determined Pursuit (Epic Orchestra Loop) by Emma_MA (CC0 1.0) — https://opengameart.org/content/determined-pursuit-epic-orchestra-loop
+- 風格：快板管弦追擊曲，急促弦樂、堅定銅管和密集鼓點。
+
+### 第2章A　Evil2 - Catacombs
+
+- 作者：Juhani Junkala
+- 來源頁：https://opengameart.org/content/jrpg-pack-3-evil
+- 授權：CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+- 成品：`battle5/out/ch2-a-catacombs.ogg`／`.mp3`，75.18 秒，約 123 BPM，-18.5 LUFS，真峰值 -3.8 dBTP
+- 建議署名：Evil2 - Catacombs by Juhani Junkala (CC0 1.0) — https://opengameart.org/content/jrpg-pack-3-evil
+- 風格：陰暗的地下墓穴主題，壓迫不安，和現用魔王曲同作者、同一套。
+
+### 第2章B　Dark Descent
+
+- 作者：Matthew Pablo
+- 來源頁：https://opengameart.org/content/dark-descent
+- 授權：CC-BY 3.0（https://creativecommons.org/licenses/by/3.0/）
+- 成品：`battle5/out/ch2-b-dark-descent.ogg`／`.mp3`，69.92 秒，約 136 BPM，-18.5 LUFS，真峰值 -7.5 dBTP
+- 建議署名：Dark Descent by Matthew Pablo (CC-BY 3.0) — https://opengameart.org/content/dark-descent
+- 風格：史詩奇幻曲，加上重擊的動作感打擊，像一路深入不死者的墓園。
+
+### 第3章A　Diabolical Swamp
+
+- 作者：Android128
+- 來源頁：https://opengameart.org/content/diabolical-swamp
+- 授權：CC-BY 3.0（https://creativecommons.org/licenses/by/3.0/）
+- 成品：`battle5/out/ch3-a-diabolical-swamp.ogg`／`.mp3`，55.51 秒，約 118 BPM，-18.5 LUFS，真峰值 -8.0 dBTP
+- 建議署名：Diabolical Swamp by Android128 (CC-BY 3.0) — https://opengameart.org/content/diabolical-swamp
+- 風格：陰森詭譎的「惡魔沼澤」主題，適合毒霧中的腐沼戰。
+
+### 第3章B　Evil4 - Witch's Lair
+
+- 作者：Juhani Junkala
+- 來源頁：https://opengameart.org/content/jrpg-pack-3-evil
+- 授權：CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+- 成品：`battle5/out/ch3-b-witchs-lair.ogg`／`.mp3`，79.60 秒，約 118 BPM，-18.5 LUFS，真峰值 -7.9 dBTP
+- 建議署名：Evil4 - Witch's Lair by Juhani Junkala (CC0 1.0) — https://opengameart.org/content/jrpg-pack-3-evil
+- 風格：陰森的女巫巢穴主題，邪氣重，適合毒系敵人。
+
+### 第4章A　The March Upon the Red Mountain
+
+- 作者：Hitctrl
+- 來源頁：https://opengameart.org/content/fantasy-the-march-upon-the-red-mountain
+- 授權：CC-BY 3.0（https://creativecommons.org/licenses/by/3.0/）
+- 成品：`battle5/out/ch4-a-red-mountain.ogg`／`.mp3`，42.00 秒，約 162 BPM，-18.7 LUFS，真峰值 -1.5 dBTP
+- 建議署名：The March Upon the Red Mountain by Hitctrl (CC-BY 3.0) — https://opengameart.org/content/fantasy-the-march-upon-the-red-mountain
+- 風格：短篇管弦行軍曲，作者建議可當魔王戰，適合攻上山道的攻城戰。
+
+### 第4章B　Battle in the Winter
+
+- 作者：jobromedia
+- 來源頁：https://opengameart.org/content/battle-in-the-winter
+- 授權：CC-BY 3.0（https://creativecommons.org/licenses/by/3.0/）
+- 成品：`battle5/out/ch4-b-battle-in-the-winter.ogg`／`.mp3`，256.00 秒，約 99 BPM，-18.5 LUFS，真峰值 -2.2 dBTP
+- 建議署名：Battle in the Winter by jobromedia (CC-BY 3.0) — https://opengameart.org/content/battle-in-the-winter
+- 風格：高速古典風戰鬥曲（約 99 BPM，細碎音符聽感更快），全長 4 分多鐘、不易聽膩。
+
+### 第5章A　Dream Raid (Part I)
+
+- 作者：Matthew Pablo
+- 來源頁：https://opengameart.org/content/dream-raid-cinematic-action-soundtrack
+- 授權：CC-BY 3.0（https://creativecommons.org/licenses/by/3.0/）
+- 成品：`battle5/out/ch5-a-dream-raid.ogg`／`.mp3`，81.97 秒，約 144 BPM，-18.5 LUFS，真峰值 -5.5 dBTP
+- 建議署名：Dream Raid (Part I) by Matthew Pablo (CC-BY 3.0) — https://opengameart.org/content/dream-raid-cinematic-action-soundtrack
+- 風格：電影感動作配樂，重鼓、緊張弦樂和低音銅管，像最後決戰前的總攻。
+
+### 第5章B　Evil1 - Ancient Evil Awakens
+
+- 作者：Juhani Junkala
+- 來源頁：https://opengameart.org/content/jrpg-pack-3-evil
+- 授權：CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+- 成品：`battle5/out/ch5-b-ancient-evil.ogg`／`.mp3`，82.55 秒，約 123 BPM，-18.5 LUFS，真峰值 -7.0 dBTP
+- 建議署名：Evil1 - Ancient Evil Awakens by Juhani Junkala (CC0 1.0) — https://opengameart.org/content/jrpg-pack-3-evil
+- 風格：「遠古邪惡甦醒」，低沉不祥，和現用魔王曲 Apocalypse 同一套。
