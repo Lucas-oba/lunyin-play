@@ -1,6 +1,6 @@
 # 一轉成軍（Steam 買斷橫式版・網頁試玩）
 
-Godot 網頁試玩，不含原始碼。來源：lunyin-src `6d5c12a`（分支 `steam/main`）。
+Godot 網頁試玩，不含原始碼。來源：lunyin-src `3c42a2c`（分支 `steam/main`）。
 
 遊玩網址：https://lucas-oba.github.io/lunyin-play/steam/
 
